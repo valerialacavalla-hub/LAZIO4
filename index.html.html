@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dialoghi LAZIO 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f3f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #111827;
+      --muted: #64748b;
+      --red: #dc2626;
+      --yellow: #eab308;
+      --blue: #2563eb;
+      --accent: #1d4ed8;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 14px 12px 36px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 480px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Header stile Modulo Google */
+    .form-header {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      border-top: 8px solid var(--accent);
+      padding: 18px 18px 16px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .badge-sync {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .badge-sync.live {
+      background: #ecfdf5;
+      color: #047857;
+      border-color: #a7f3d0;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #94a3b8;
+    }
+
+    .badge-sync.live .dot { background: #10b981; }
+
+    .btn-share {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: var(--accent);
+      cursor: pointer;
+    }
+
+    .total-box {
+      text-align: center;
+      padding: 6px 0 2px;
+    }
+
+    .total-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .total-number {
+      font-size: 3.1rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--text);
+      margin: 4px 0;
+    }
+
+    .total-number span {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .progress-bar {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      margin-top: 10px;
+    }
+
+    .seg { height: 100%; transition: width 0.35s ease; }
+    .seg.red { background: var(--red); }
+    .seg.yellow { background: var(--yellow); }
+    .seg.blue { background: var(--blue); }
+
+    /* Riquadro Scritta LAZIO 4 */
+    .canvas-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 12px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .canvas-box {
+      width: 100%;
+      aspect-ratio: 16 / 7;
+      background: #fafbfd;
+      border-radius: 12px;
+      border: 1px solid #edf2f7;
+      overflow: hidden;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .legend-row {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .leg-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .c-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    /* Form Inserimento Dialoghi */
+    .input-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 20px 18px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    }
+
+    .question-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .step-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .step-btn:active { background: #e2e8f0; }
+
+    input[type="number"] {
+      width: 100%;
+      height: 52px;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      font-family: inherit;
+      color: var(--text);
+    }
+
+    input[type="number"]:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .color-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .colors-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .col-btn {
+      padding: 10px 4px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .col-btn.active {
+      border-color: var(--text);
+      background: #f8fafc;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 14px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.25);
+    }
+
+    .submit-btn:active { transform: scale(0.99); }
+
+    .undo-row {
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .undo-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.8rem;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* Modal Firebase */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-bg.open { display: flex; }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 420px;
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .modal h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .modal p { font-size: 0.84rem; color: var(--muted); margin-bottom: 12px; }
+    .modal input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-sm.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 100;
+    }
+
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <!-- Intestazione + Contatore Totale -->
+  <div class="form-header">
+    <div class="header-top">
+      <button id="syncBtn" class="badge-sync" type="button">
+        <span class="dot"></span>
+        <span id="syncText">Locale</span>
+      </button>
+      <button id="shareBtn" class="btn-share" type="button">Condividi Link</button>
+    </div>
+
+    <div class="total-box">
+      <div class="total-label">Totale Dialoghi Effettuati</div>
+      <div class="total-number"><strong id="totalNum">0</strong> <span>/ 2000</span></div>
+    </div>
+
+    <div class="progress-bar">
+      <div id="segRed" class="seg red" style="width:0%"></div>
+      <div id="segYellow" class="seg yellow" style="width:0%"></div>
+      <div id="segBlue" class="seg blue" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- Scritta LAZIO 4 da 2000 pallini -->
+  <div class="canvas-card">
+    <div class="canvas-box">
+      <canvas id="lazioCanvas"></canvas>
+    </div>
+    <div class="legend-row">
+      <div class="leg-item"><span class="c-dot" style="background:var(--red)"></span> Rosso: <span id="cntRed">0</span></div>
+      <div class="leg-item"><span class="c-dot" style="background:var(--yellow)"></span> Giallo: <span id="cntYellow">0</span></div>
+      <div class="leg-item"><span class="c-dot" style="background:var(--blue)"></span> Blu: <span id="cntBlue">0</span></div>
+    </div>
+  </div>
+
+  <!-- Modulo Inserimento Anonimo -->
+  <form id="dialogForm" class="input-card">
+    <div class="question-title">Quanti dialoghi hai effettuato?</div>
+
+    <div class="stepper">
+      <button type="button" id="minusBtn" class="step-btn">−</button>
+      <input type="number" id="qtyInput" min="1" max="500" value="1" inputmode="numeric" required />
+      <button type="button" id="plusBtn" class="step-btn">+</button>
+    </div>
+
+    <span class="color-label">Colore pallini:</span>
+    <div class="colors-grid" id="colorPicker">
+      <button type="button" class="col-btn active" data-col="auto">
+        <span style="display:flex;gap:2px;">
+          <span class="c-dot" style="width:8px;height:8px;background:var(--red)"></span>
+          <span class="c-dot" style="width:8px;height:8px;background:var(--yellow)"></span>
+          <span class="c-dot" style="width:8px;height:8px;background:var(--blue)"></span>
+        </span>
+        Misto
+      </button>
+      <button type="button" class="col-btn" data-col="red">
+        <span class="c-dot" style="background:var(--red)"></span>
+        Rosso
+      </button>
+      <button type="button" class="col-btn" data-col="yellow">
+        <span class="c-dot" style="background:var(--yellow)"></span>
+        Giallo
+      </button>
+      <button type="button" class="col-btn" data-col="blue">
+        <span class="c-dot" style="background:var(--blue)"></span>
+        Blu
+      </button>
+    </div>
+
+    <button type="submit" class="submit-btn">Aggiungi Dialoghi</button>
+
+    <div class="undo-row">
+      <button type="button" id="undoBtn" class="undo-btn">Annulla ultimo inserimento</button>
+    </div>
+  </form>
+</div>
+
+<!-- Modal Connessione Condivisa -->
+<div id="syncModal" class="modal-bg">
+  <div class="modal">
+    <h3>Sincronizzazione Gruppo (7 persone)</h3>
+    <p>Incolla qui i dati del tuo database Firebase gratuito per aggiornare il totale su tutti i telefoni.</p>
+    <input type="text" id="dbUrl" placeholder="Firebase Database URL (https://...)" />
+    <input type="text" id="dbKey" placeholder="Firebase API Key (AIza...)" />
+    <div class="modal-actions">
+      <button type="button" id="closeModal" class="btn-sm">Chiudi</button>
+      <button type="button" id="saveFbBtn" class="btn-sm primary">Collega</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script type="module">
+  import { initializeApp, deleteApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getDatabase, ref, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+  const TOTAL_DOTS = 2000;
+  const LOCAL_KEY = "lazio4_simple_dots_v1";
+  const FB_CFG_KEY = "lazio4_simple_fb_v1";
+
+  const PALETTE = {
+    red: "#dc2626",
+    yellow: "#eab308",
+    blue: "#2563eb"
+  };
+
+  let dotsList = []; // Array di colori: ["red", "yellow", "blue", ...]
+  let lastAddedCount = 0;
+  let selectedColor = "auto";
+  let points = [];
+
+  let fbApp = null;
+  let fbDb = null;
+  let isLive = false;
+
+  const canvas = document.getElementById("lazioCanvas");
+  const ctx = canvas.getContext("2d");
+
+  function toast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  // Genera esattamente 2000 punti per "LAZIO 4" senza sottotesto
+  function buildLazio4Points() {
+    const W = 1000, H = 437;
+    const off = document.createElement("canvas");
+    off.width = W;
+    off.height = H;
+    const octx = off.getContext("2d");
+
+    octx.fillStyle = "#000";
+    octx.textAlign = "center";
+    octx.textBaseline = "middle";
+    octx.font = "800 220px 'Cinzel', Georgia, serif";
+    octx.fillText("LAZIO 4", W / 2, H / 2 + 8);
+
+    const img = octx.getImageData(0, 0, W, H).data;
+    const raw = [];
+    for (let y = 0; y < H; y += 2) {
+      for (let x = 0; x < W; x += 2) {
+        if (img[(y * W + x) * 4 + 3] > 110) {
+          raw.push({ x, y });
+        }
+      }
+    }
+
+    // Ordina da sinistra a destra per colorare lettera per lettera (L -> A -> Z -> I -> O -> 4)
+    raw.sort((a, b) => {
+      const ca = Math.floor(a.x / 8);
+      const cb = Math.floor(b.x / 8);
+      return ca !== cb ? ca - cb : a.y - b.y;
+    });
+
+    const out = [];
+    const step = raw.length / TOTAL_DOTS;
+    for (let i = 0; i < TOTAL_DOTS; i++) {
+      const p = raw[Math.min(raw.length - 1, Math.floor(i * step))];
+      out.push({ x: p.x / W, y: p.y / H });
+    }
+    return out;
+  }
+
+  function renderCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, rect.width, rect.height);
+
+    const r = Math.max(2.1, rect.width / 215);
+
+    for (let i = 0; i < points.length; i++) {
+      const p = points[i];
+      const colorKey = dotsList[i];
+      ctx.beginPath();
+      ctx.arc(p.x * rect.width, p.y * rect.height, r, 0, Math.PI * 2);
+      if (colorKey && PALETTE[colorKey]) {
+        ctx.fillStyle = PALETTE[colorKey];
+      } else {
+        ctx.fillStyle = "#e2e8f0";
+      }
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function updateStats() {
+    const total = Math.min(TOTAL_DOTS, dotsList.length);
+    let r = 0, y = 0, b = 0;
+    for (let i = 0; i < total; i++) {
+      if (dotsList[i] === "red") r++;
+      else if (dotsList[i] === "yellow") y++;
+      else if (dotsList[i] === "blue") b++;
+    }
+
+    document.getElementById("totalNum").textContent = total;
+    document.getElementById("cntRed").textContent = r;
+    document.getElementById("cntYellow").textContent = y;
+    document.getElementById("cntBlue").textContent = b;
+
+    document.getElementById("segRed").style.width = `${(r / TOTAL_DOTS) * 100}%`;
+    document.getElementById("segYellow").style.width = `${(y / TOTAL_DOTS) * 100}%`;
+    document.getElementById("segBlue").style.width = `${(b / TOTAL_DOTS) * 100}%`;
+
+    renderCanvas();
+  }
+
+  function nextColorForIndex(idx) {
+    if (selectedColor !== "auto") return selectedColor;
+    const cycle = ["red", "yellow", "blue"];
+    return cycle[idx % 3];
+  }
+
+  async function addDialogs(count) {
+    if (count < 1) return;
+    if (isLive && fbDb) {
+      const listRef = ref(fbDb, "lazio4_simple_list");
+      let added = 0;
+      await runTransaction(listRef, (current) => {
+        const arr = Array.isArray(current) ? current : [];
+        const space = TOTAL_DOTS - arr.length;
+        added = Math.min(count, space);
+        for (let i = 0; i < added; i++) {
+          arr.push(nextColorForIndex(arr.length));
+        }
+        return arr;
+      });
+      lastAddedCount = added;
+      if (added > 0) toast(`+${added} dialoghi aggiunti!`);
+      else toast("Obiettivo 2000 già raggiunto!");
+    } else {
+      const space = TOTAL_DOTS - dotsList.length;
+      const added = Math.min(count, space);
+      for (let i = 0; i < added; i++) {
+        dotsList.push(nextColorForIndex(dotsList.length));
+      }
+      lastAddedCount = added;
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(dotsList));
+      updateStats();
+      if (added > 0) toast(`+${added} dialoghi aggiunti!`);
+    }
+  }
+
+  async function undoLast() {
+    if (lastAddedCount <= 0) {
+      toast("Nessun inserimento recente da annullare.");
+      return;
+    }
+    const toRemove = lastAddedCount;
+    lastAddedCount = 0;
+    if (isLive && fbDb) {
+      const listRef = ref(fbDb, "lazio4_simple_list");
+      await runTransaction(listRef, (current) => {
+        const arr = Array.isArray(current) ? current : [];
+        arr.splice(Math.max(0, arr.length - toRemove), toRemove);
+        return arr;
+      });
+    } else {
+      dotsList.splice(Math.max(0, dotsList.length - toRemove), toRemove);
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(dotsList));
+      updateStats();
+    }
+    toast(`Annullati ${toRemove} dialoghi.`);
+  }
+
+  // Stepper & Form
+  const qtyInput = document.getElementById("qtyInput");
+  document.getElementById("minusBtn").addEventListener("click", () => {
+    const v = Math.max(1, (parseInt(qtyInput.value, 10) || 1) - 1);
+    qtyInput.value = v;
+  });
+  document.getElementById("plusBtn").addEventListener("click", () => {
+    const v = Math.min(500, (parseInt(qtyInput.value, 10) || 1) + 1);
+    qtyInput.value = v;
+  });
+
+  document.querySelectorAll("#colorPicker .col-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#colorPicker .col-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedColor = btn.dataset.col;
+    });
+  });
+
+  document.getElementById("dialogForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const n = parseInt(qtyInput.value, 10);
+    if (!n || n < 1) return;
+    await addDialogs(n);
+    qtyInput.value = 1;
+  });
+
+  document.getElementById("undoBtn").addEventListener("click", undoLast);
+
+  // Firebase Sync
+  async function connectFb(cfg) {
+    if (!cfg || !cfg.databaseURL || !cfg.apiKey) return;
+    try {
+      if (fbApp) await deleteApp(fbApp);
+      fbApp = initializeApp(cfg);
+      fbDb = getDatabase(fbApp);
+      onValue(ref(fbDb, "lazio4_simple_list"), (snap) => {
+        dotsList = Array.isArray(snap.val()) ? snap.val() : [];
+        isLive = true;
+        document.getElementById("syncBtn").classList.add("live");
+        document.getElementById("syncText").textContent = "Live Gruppo";
+        updateStats();
+      });
+    } catch (err) {
+      toast("Errore connessione database.");
+    }
+  }
+
+  document.getElementById("syncBtn").addEventListener("click", () => {
+    const saved = JSON.parse(localStorage.getItem(FB_CFG_KEY) || "{}");
+    document.getElementById("dbUrl").value = saved.databaseURL || "";
+    document.getElementById("dbKey").value = saved.apiKey || "";
+    document.getElementById("syncModal").classList.add("open");
+  });
+
+  document.getElementById("closeModal").addEventListener("click", () => {
+    document.getElementById("syncModal").classList.remove("open");
+  });
+
+  document.getElementById("saveFbBtn").addEventListener("click", async () => {
+    const databaseURL = document.getElementById("dbUrl").value.trim();
+    const apiKey = document.getElementById("dbKey").value.trim();
+    if (!databaseURL || !apiKey) return;
+    const cfg = { databaseURL, apiKey };
+    localStorage.setItem(FB_CFG_KEY, JSON.stringify(cfg));
+    await connectFb(cfg);
+    document.getElementById("syncModal").classList.remove("open");
+    toast("Database collegato!");
+  });
+
+  document.getElementById("shareBtn").addEventListener("click", async () => {
+    const saved = JSON.parse(localStorage.getItem(FB_CFG_KEY) || "null");
+    const u = new URL(window.location.href);
+    if (saved) {
+      u.searchParams.set("db", saved.databaseURL);
+      u.searchParams.set("key", saved.apiKey);
+    }
+    try {
+      await navigator.clipboard.writeText(u.toString());
+      toast("Link copiato! Invialo su WhatsApp.");
+    } catch {
+      prompt("Copia il link:", u.toString());
+    }
+  });
+
+  // Avvio
+  async function start() {
+    await document.fonts.ready;
+    points = buildLazio4Points();
+    window.addEventListener("resize", renderCanvas);
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("db") && params.get("key")) {
+      const cfg = { databaseURL: params.get("db"), apiKey: params.get("key") };
+      localStorage.setItem(FB_CFG_KEY, JSON.stringify(cfg));
+      await connectFb(cfg);
+    } else {
+      const saved = JSON.parse(localStorage.getItem(FB_CFG_KEY) || "null");
+      if (saved) {
+        await connectFb(saved);
+      } else {
+        dotsList = JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]");
+        updateStats();
+      }
+    }
+  }
+
+  start();
+</script>
+</body>
+</html>
